@@ -9,8 +9,8 @@ import net.minecraftforge.fml.common.Mod;
 public class Mystanica {
 
     /** @param <T> given registry, i.e. Registries.BIOMES. */
-    public static <T> ResourceKey<T> createKey(ResourceKey<Registry<T>> registry, String modId, String path) {
-        return ResourceKey.create(registry, new ResourceLocation(modId, path));
+    public static <T> ResourceKey<T> createKey(ResourceKey<Registry<T>> registry, ResourceLocation location) {
+        return ResourceKey.create(registry, location);
     }
 
 }
