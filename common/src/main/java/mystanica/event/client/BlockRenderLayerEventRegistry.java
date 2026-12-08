@@ -5,12 +5,13 @@
  */
 package mystanica.event.client;
 
+import mystanica.event.Event;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.world.level.block.Block;
 
 import java.util.function.BiConsumer;
 
-public class BlockRenderLayerEventRegistry {
+public class BlockRenderLayerEventRegistry extends Event {
     private final BiConsumer<Block, RenderType> registry;
 
     public BlockRenderLayerEventRegistry(BiConsumer<Block, RenderType> registry) {

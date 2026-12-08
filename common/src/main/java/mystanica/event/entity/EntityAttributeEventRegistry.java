@@ -5,6 +5,7 @@
  */
 package mystanica.event.entity;
 
+import mystanica.event.Event;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -12,7 +13,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import java.util.function.BiConsumer;
 import java.util.function.Supplier;
 
-public class EntityAttributeEventRegistry {
+public class EntityAttributeEventRegistry extends Event {
     private final BiConsumer<EntityType<? extends LivingEntity>, Supplier<AttributeSupplier.Builder>> registry;
 
     public EntityAttributeEventRegistry(BiConsumer<EntityType<? extends LivingEntity>, Supplier<AttributeSupplier.Builder>> registry) {

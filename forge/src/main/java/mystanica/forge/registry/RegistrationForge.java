@@ -11,19 +11,16 @@ import mystanica.registry.RegistryEntry;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.RegisterEvent;
 
-import java.util.Map;
-
 @Mod.EventBusSubscriber(modid = Mystanica.modId, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class RegistrationForge {
 
-    @SubscribeEvent(priority = EventPriority.HIGH)
+    @SubscribeEvent
     public static void registerAll(RegisterEvent event) {
-        for (Registration<?> registration : Registration.getRegistrations()) {
+        for (var registration : Registration.getRegistrations()) {
             registerRegistration(event, registration);
         }
     }
@@ -33,7 +30,7 @@ public final class RegistrationForge {
             return;
         }
 
-        for (Map.Entry<ResourceLocation, RegistryEntry<? extends T>> entry : registration.getEntries().entrySet()) {
+        for (var entry : registration.getEntries().entrySet()) {
             registerEntry(event, registration.getRegistryKey(), entry.getKey(), entry.getValue());
         }
     }

@@ -18,7 +18,7 @@ import java.util.function.Supplier;
 public final class RegistryEntry<T> implements Supplier<T> {
     private final ResourceLocation id;
     private final Supplier<? extends T> factory;
-    private volatile T value;
+    private T value;
 
     public RegistryEntry(ResourceLocation id, Supplier<? extends T> factory) {
         this.id = Objects.requireNonNull(id, "RegistryEntry id cannot be null.");
@@ -34,7 +34,7 @@ public final class RegistryEntry<T> implements Supplier<T> {
      * @throws IllegalStateException If this registry entry has not been bound yet.
      */
     @Override
-    public synchronized T get() {
+    public T get() {
         if (this.value == null) {
             this.value = Objects.requireNonNull(this.factory.get(), "Registry entry '" + this.id + "' returned null.");
         }
@@ -42,23 +42,7 @@ public final class RegistryEntry<T> implements Supplier<T> {
         return this.value;
     }
 
-    /**
-     * This registry entry needs to be bound to properly be registered.
-     * @throws IllegalStateException If this registry entry has already been bound.
-     */
-    public synchronized void bind(T value) {
-        Objects.requireNonNull(value, "Cannot bind null to " + this.id);
-
-        if (this.value != null) {
-            throw new IllegalStateException("RegistryEntry '" + this.id + "' has already been initialized." +
-                    "\nExisting value: " + this.value.getClass().getName() +
-                    "\nAttempted value: " + value.getClass().getName());
-        }
-
-        this.value = value;
-    }
-
-    public synchronized boolean isInitialized() {
+    public boolean isInitialized() {
         return this.value != null;
     }
 

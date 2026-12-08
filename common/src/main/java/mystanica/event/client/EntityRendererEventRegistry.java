@@ -5,30 +5,25 @@
  */
 package mystanica.event.client;
 
-import net.minecraft.client.renderer.entity.EntityRenderer;
+import mystanica.event.Event;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 
-public class EntityRendererEventRegistry {
+public class EntityRendererEventRegistry extends Event {
     private final Registry registry;
 
     public EntityRendererEventRegistry(Registry registry) {
         this.registry = registry;
     }
 
-    public <T extends Entity> void accept(EntityType<? extends T> entity, EntityRendererFactory<? super T> factory) {
-        this.registry.register(entity, factory);
+    public <T extends Entity> void accept(EntityType<? extends T> entity, EntityRendererProvider<? super T> renderer) {
+        this.registry.accept(entity, renderer);
     }
 
     @FunctionalInterface
     public interface Registry {
-        <T extends Entity> void register(EntityType<? extends T> entity, EntityRendererFactory<? super T> factory);
-    }
-
-    @FunctionalInterface
-    public interface EntityRendererFactory<T extends Entity> {
-        EntityRenderer<? extends T> create(EntityRendererProvider.Context context);
+        <T extends Entity> void accept(EntityType<? extends T> entity, EntityRendererProvider<? super T> renderer);
     }
 
 }

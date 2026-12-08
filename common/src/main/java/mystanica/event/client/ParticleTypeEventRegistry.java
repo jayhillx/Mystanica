@@ -5,30 +5,28 @@
  */
 package mystanica.event.client;
 
+import mystanica.event.Event;
 import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
 
-public class ParticleTypeEventRegistry {
-    private final Registry registry;
+import java.util.function.BiConsumer;
 
-    public ParticleTypeEventRegistry(Registry registry) {
+public class ParticleTypeEventRegistry<T extends ParticleOptions> extends Event {
+    private final BiConsumer<ParticleType<T>, SpriteParticleRegistration<T>> registry;
+
+    public ParticleTypeEventRegistry(BiConsumer<ParticleType<T>, SpriteParticleRegistration<T>> registry) {
         this.registry = registry;
     }
 
-    public <T extends ParticleOptions> void accept(ParticleType<T> particleType, EntityRendererFactory<T> factory) {
-        this.registry.register(particleType, factory);
+    public void accept(ParticleType<T> particleType, SpriteParticleRegistration<T> registration) {
+        this.registry.accept(particleType, registration);
     }
 
     @FunctionalInterface
-    public interface Registry {
-        <T extends ParticleOptions> void register(ParticleType<T> particleType, EntityRendererFactory<T> factory);
-    }
-
-    @FunctionalInterface
-    public interface EntityRendererFactory<T extends ParticleOptions> {
-        ParticleProvider<T> create(SpriteSet sprites);
+    public interface SpriteParticleRegistration<T extends ParticleOptions> {
+        ParticleProvider<T> create(SpriteSet spriteSet);
     }
 
 }

@@ -5,25 +5,21 @@
  */
 package mystanica.event.client;
 
+import mystanica.client.entity.renderer.layer.ModelLayerProvider;
+import mystanica.event.Event;
 import net.minecraft.client.model.geom.ModelLayerLocation;
-import net.minecraft.client.model.geom.builders.LayerDefinition;
 
 import java.util.function.BiConsumer;
 
-public class EntityModelEventRegistry {
-    private final BiConsumer<ModelLayerLocation, ModelLayerFactory> registry;
+public class EntityModelEventRegistry extends Event {
+    private final BiConsumer<ModelLayerLocation, ModelLayerProvider> registry;
 
-    public EntityModelEventRegistry(BiConsumer<ModelLayerLocation, ModelLayerFactory> registry) {
+    public EntityModelEventRegistry(BiConsumer<ModelLayerLocation, ModelLayerProvider> registry) {
         this.registry = registry;
     }
 
-    public void accept(ModelLayerLocation layer, ModelLayerFactory definition) {
+    public void accept(ModelLayerLocation layer, ModelLayerProvider definition) {
         this.registry.accept(layer, definition);
-    }
-
-    @FunctionalInterface
-    public interface ModelLayerFactory {
-        LayerDefinition create();
     }
 
 }

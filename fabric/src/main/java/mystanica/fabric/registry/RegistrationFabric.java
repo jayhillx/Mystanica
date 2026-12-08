@@ -12,12 +12,10 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 
-import java.util.Map;
-
 public final class RegistrationFabric {
 
     public static void registerAll() {
-        for (Registration<?> registration : Registration.getRegistrations()) {
+        for (var registration : Registration.getRegistrations()) {
             registerRegistration(registration);
         }
     }
@@ -27,7 +25,7 @@ public final class RegistrationFabric {
         ResourceKey<? extends Registry<T>> registryKey = registration.getRegistryKey();
         Registry<T> registry = (Registry<T>) BuiltInRegistries.REGISTRY.get(registryKey.location());
 
-        for (Map.Entry<ResourceLocation, RegistryEntry<? extends T>> entry : registration.getEntries().entrySet()) {
+        for (var entry : registration.getEntries().entrySet()) {
             registerEntry(registry, entry.getKey(), entry.getValue());
         }
     }

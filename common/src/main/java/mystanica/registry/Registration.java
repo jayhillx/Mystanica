@@ -12,6 +12,7 @@ import net.minecraft.resources.ResourceLocation;
 import java.util.*;
 import java.util.function.Supplier;
 
+
 /**
  * This is essentially my own version of forge's DeferredRegistry & RegistryObjects.
  * <T>
